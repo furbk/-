@@ -1,8 +1,3 @@
-"""services.py — бизнес-логика по ТЗ: проверка данных записи, создание, изменение и удаление.
-
-Авторы: Шумилина, Добрынина
-Дата: 08.12.2026
-"""
 import repository as repo
 import utils
 from models import Appointment
@@ -14,11 +9,6 @@ FIELD_NAMES = {
 
 
 def validate_appointment(conn, data, exclude_id=None):
-    """Проверяет данные записи и возвращает СПИСОК ошибок (пустой — данные верны).
-
-    Проверяются: обязательные поля, форматы даты и времени, рабочие часы,
-    существование пациента и врача, статус, занятость слота врача.
-    """
     errors = []
     # 1. обязательные поля
     for key in ("patient_id", "doctor_id", "app_date", "app_time"):

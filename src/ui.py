@@ -1,11 +1,3 @@
-"""ui.py — графический интерфейс (Tkinter): главное окно «Записи на приём» и диалоги добавления/изменения.
-
-Интерфейс только собирает ввод и показывает результат; правила проверки и SQL находятся в services.py и repository.py.
-Окна входа и регистрации — в auth_ui.py, оформление и общие виджеты — в ui_common.py.
-
-Авторы: Шумилина, Добрынина
-Дата: 08.12.2026
-"""
 import tkinter as tk
 from tkinter import ttk, messagebox
 
@@ -80,7 +72,6 @@ class RecordDialog(tk.Toplevel):
         self._row_index += 2
 
     def boxed(self):
-        """Рамка-обёртка для ttk.Combobox (у него нет highlightbackground)."""
         frame = tk.Frame(self.form, bg=CARD, highlightthickness=1,
                          highlightbackground=FIELD_BORDER, highlightcolor=FIELD_BORDER)
         frame.normal_color = FIELD_BORDER
@@ -117,7 +108,6 @@ class RecordDialog(tk.Toplevel):
 
 
 def error_keys(errors):
-    """Сопоставляет тексты ошибок services.validate_appointment полям формы (для подсветки)."""
     keys = {}
     for e in errors:
         low = e.lower()
@@ -230,7 +220,7 @@ class EditDialog(RecordDialog):
         messagebox.showinfo("Изменение записи", "Поле «%s» обновлено." % self.field_box.var.get(), parent=self.app)
 
 
-# ---------- Главное окно ----------
+# главное окно
 class MainWindow(tk.Tk):
     def __init__(self, users_db, conn):
         super().__init__()
@@ -325,7 +315,7 @@ class MainWindow(tk.Tk):
                                   bg=CARD, fg=TEXT, justify="left", anchor="nw", wraplength=230)
         self.card_text.pack(fill="both", expand=True, padx=14, pady=(0, 12))
 
-    # --- вход / выход ---
+    # вход / выход
     def show_login(self):
         self.withdraw()
         self.login_window = LoginWindow(self)
@@ -373,7 +363,7 @@ class MainWindow(tk.Tk):
             self.db.close()
             self.destroy()
 
-    # --- 1. Просмотр всех записей ---
+    # Просмотр всех записей
     def refresh(self, select_id=None):
         self.tree.delete(*self.tree.get_children())
         rows = repo.get_all(self.conn)
@@ -405,12 +395,12 @@ class MainWindow(tk.Tk):
         else:
             self.card_text.config(text="\n\n".join(utils.format_card(row)))
 
-    # --- 2. Добавление ---
+    #   Добавление
     def add_record(self):
         if self.user and self.user["role"] in EDIT_ROLES:
             AddDialog(self)
 
-    # --- 3. Поиск по номеру ---
+    #   Поиск по номеру
     def focus_search(self):
         self.search_entry.focus_set()
 
@@ -443,7 +433,7 @@ class MainWindow(tk.Tk):
         if app_id is not None:
             EditDialog(self, app_id)
 
-    # --- 5. Удаление с подтверждением ---
+    #  Удаление с подтверждением
     def delete_record(self):
         if not (self.user and self.user["role"] in EDIT_ROLES):
             return
